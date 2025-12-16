@@ -1,0 +1,169 @@
+/* Variables de Color (Mantenemos el look digital) */
+:root {
+    --color-bg-dark: #0A0A1F; 
+    --color-bg-card: #181836;
+    --color-text-light: #00FFC0; 
+    --color-text-secondary: #0088A0;
+    --color-accent-primary: #00FFFF; 
+    --color-alert-danger: #FF3366; 
+    --color-action-success: #00FF80;
+    --spacing-unit: 1.5rem; 
+}
+
+/* Estilos Generales (Mantenemos la fuente y espaciado) */
+body {
+    font-family: 'Inconsolata', monospace;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.app-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--spacing-unit) * 2;
+}
+
+/* ... (Estilos de Header, Summary Card, Summary Grid son similares, solo con texto en español) ... */
+
+/* Patrones Clave (Se mantienen los estilos con más espacio) */
+#patterns-list h2 {
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-unit) * 2;
+    letter-spacing: 2px;
+}
+
+.pattern-card {
+    background-color: var(--color-bg-card);
+    border-radius: 4px;
+    padding: var(--spacing-unit) * 2; 
+    margin-bottom: var(--spacing-unit) * 3; 
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2); 
+    border: 1px solid var(--color-text-secondary);
+    border-right: 5px solid var(--color-accent-primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.5s ease; /* Transición para la animación de éxito */
+}
+
+/* Estado Activo para la Tarjeta */
+.pattern-card.active {
+    border-right: 5px solid var(--color-action-success);
+    box-shadow: 0 0 15px var(--color-action-success);
+}
+
+.pattern-card-content {
+    flex-grow: 1;
+    max-width: 60%;
+}
+
+/* Área de Visualización y Gráfico simulado (Sin cambios) */
+.visualization-area {
+    width: 35%;
+    height: 150px;
+    background-color: #0A0A1F; 
+    border: 1px dashed var(--color-text-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar-chart-sim {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+}
+
+.bar {
+    width: 15%;
+    margin: 0 2%;
+    background-color: var(--color-accent-primary);
+    box-shadow: 0 0 5px var(--color-accent-primary);
+    transition: height 0.8s ease;
+}
+
+/* ... (Estilos de encabezados y métricas similares) ... */
+
+/* Botón de Acción */
+.action-btn {
+    background-color: var(--color-accent-primary);
+    color: var(--color-bg-dark);
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    box-shadow: 0 0 5px var(--color-accent-primary);
+}
+
+/* Estado de Botón 'Activo' */
+.action-btn.active-status {
+    background-color: var(--color-action-success) !important;
+    color: var(--color-bg-dark) !important;
+    box-shadow: 0 0 8px var(--color-action-success) !important;
+    cursor: default;
+}
+
+
+/* --- ESTILOS DEL SNACKBAR (Notificación Creativa) --- */
+.snackbar {
+    visibility: hidden; /* Oculto por defecto */
+    min-width: 300px;
+    background-color: var(--color-action-success);
+    color: var(--color-bg-dark);
+    text-align: center;
+    border-radius: 4px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    bottom: 30px; 
+    transform: translateX(-50%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.snackbar.show {
+    visibility: visible;
+    /* Animación de entrada: se desliza hacia arriba */
+    -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+/* Animaciones */
+@-webkit-keyframes fadein {
+    from {bottom: 0; opacity: 0;} 
+    to {bottom: 30px; opacity: 1;}
+}
+
+@keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+}
+
+@-webkit-keyframes fadeout {
+    from {bottom: 30px; opacity: 1;} 
+    to {bottom: 0; opacity: 0;}
+}
+
+@keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+}
